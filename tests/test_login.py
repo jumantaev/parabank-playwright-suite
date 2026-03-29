@@ -3,7 +3,7 @@ from pages.login_page import LoginPage
 def test_successful_login(page):
     login = LoginPage(page)
     login.open()
-    login.login("john", "demo")
+    login.login()
     page.wait_for_load_state("networkidle")
     assert page.url != LoginPage.URL
     assert page.get_by_role("heading", name="Accounts Overview").is_visible(timeout=5000)
@@ -11,7 +11,7 @@ def test_successful_login(page):
 def test_accounts_overview_shows_balance(page):
     login = LoginPage(page)
     login.open()
-    login.login("john", "demo")
+    login.login()
     page.wait_for_load_state("networkidle")
     
     accounts_table = page.locator("table#accountTable")

@@ -1,5 +1,7 @@
+import config
+
 class LoginPage:
-    URL = "https://parabank.parasoft.com/parabank/index.htm"
+    URL = config.BASE_URL + "/index.htm"
 
     def __init__(self, page):
         self.page = page
@@ -10,7 +12,7 @@ class LoginPage:
     def open(self):
         self.page.goto(self.URL)
 
-    def login(self, username, password):
-        self.username_input.fill(username)
-        self.password_input.fill(password)
+    def login(self, username=None, password=None):
+        self.username_input.fill(username or config.USERNAME)
+        self.password_input.fill(password or config.PASSWORD)
         self.login_button.click()

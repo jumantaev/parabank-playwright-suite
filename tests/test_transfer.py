@@ -4,7 +4,7 @@ from pages.transfer_page import TransferPage
 def test_fund_transfer_completes_successfully(page):
     login = LoginPage(page)
     login.open()
-    login.login("john", "demo")
+    login.login()
     page.wait_for_load_state("networkidle")
 
     transfer = TransferPage(page)
@@ -20,7 +20,7 @@ def test_fund_transfer_completes_successfully(page):
 def test_transfer_fails_with_empty_amount(page):
     login = LoginPage(page)
     login.open()
-    login.login("john", "demo")
+    login.login()
     page.wait_for_load_state("networkidle")
 
     transfer = TransferPage(page)
