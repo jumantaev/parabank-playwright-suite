@@ -10,6 +10,17 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    services:
+      parabank:
+        image: parasoft/parabank
+        ports:
+          - 8080:8080
+        options: >-
+          --health-cmd "curl -f http://localhost:8080/parabank || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
       - uses: actions/checkout@v4
 
@@ -26,9 +37,9 @@ jobs:
 
       - name: Create .env file
         run: |
-          echo "BASE_URL=https://parabank.parasoft.com/parabank" >> .env
-          echo "USERNAME=${{ secrets.USERNAME }}" >> .env
-          echo "PASSWORD=${{ secrets.PASSWORD }}" >> .env
+          echo "BASE_URL=http://localhost:8080/parabank" >> .env
+          echo "USERNAME=john" >> .env
+          echo "PASSWORD=demo" >> .env
 
       - name: Run tests
         run: pytest -v
