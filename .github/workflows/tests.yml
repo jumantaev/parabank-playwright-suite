@@ -31,8 +31,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pytest-playwright
-          pip install python-dotenv
+          pip install -r requirements.txt
           playwright install --with-deps chromium
 
       - name: Create .env file
@@ -42,4 +41,18 @@ jobs:
           echo "PASSWORD=demo" >> .env
 
       - name: Run tests
-        run: pytest -v
+        run: pytest -v --html=report.html --self-contained-html
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: report.html
+
+      - name: Upload screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots
+          path: screenshots/

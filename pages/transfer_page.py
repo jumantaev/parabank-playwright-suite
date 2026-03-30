@@ -1,21 +1,24 @@
-import config
+from playwright.sync_api import Page, Locator
+from pages.base_page import BasePage
 
-class TransferPage:
-    def __init__(self, page):
-        self.page = page
-        self.amount_input = page.locator("input#amount")
-        self.from_account = page.locator("select#fromAccountId")
-        self.to_account = page.locator("select#toAccountId")
-        self.transfer_button = page.locator("input[value='Transfer']")
-        self.confirmation_title = page.get_by_role("heading", name="Transfer Complete!")
-        self.confirmation_message = page.locator("p", has_text="has been transferred")
 
-    def open(self):
+class TransferPage(BasePage):
+    def __init__(self, page: Page) -> None:
+        super().__init__(page)
+        self.amount_input: Locator = page.locator("input#amount")
+        self.from_account: Locator = page.locator("select#fromAccountId")
+        self.to_account: Locator = page.locator("select#toAccountId")
+        self.transfer_button: Locator = page.locator("input[value='Transfer']")
+        self.confirmation_title: Locator = page.get_by_role("heading", name="Transfer Complete!")
+        self.confirmation_message: Locator = page.locator("p", has_text="has been transferred")
+        self.empty_amount_error: Locator = page.locator("p", has_text="The amount cannot be empty")
+
+    def open(self) -> None:
         self.page.click("text=Transfer Funds")
         self.page.wait_for_load_state("networkidle")
-        self.from_account.wait_for(state="visible", timeout=8000)
+        self._wait_visible(self.from_account)
 
-    def transfer(self, amount, from_index=0, to_index=0):
+    def transfer(self, amount: int | float, from_index: int = 0, to_index: int = 0) -> None:
         self.amount_input.fill(str(amount))
         self.from_account.select_option(index=from_index)
         self.to_account.select_option(index=to_index)
