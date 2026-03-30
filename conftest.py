@@ -1,6 +1,7 @@
 import pytest
 import os
 from playwright.sync_api import sync_playwright
+from pages.login_page import LoginPage
 
 @pytest.fixture(scope="session")
 def browser():
@@ -15,3 +16,11 @@ def page(browser):
     page = browser.new_page()
     yield page
     page.close()
+
+@pytest.fixture
+def logged_in_page(page):
+    login = LoginPage(page)
+    login.open()
+    login.login()
+    page.wait_for_load_state("networkidle")
+    return page
