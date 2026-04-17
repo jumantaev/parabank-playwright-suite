@@ -7,3 +7,6 @@ dependencies = [
     "pytest-html",
     "python-dotenv",
 ]
+
+[tool.pytest.ini_options]
+addopts = "-v --html=report.html --self-contained-html"

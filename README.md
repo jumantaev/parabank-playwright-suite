@@ -97,7 +97,7 @@ the difference between testing that an action *appeared to succeed* versus that 
 uv sync
 uv run playwright install chromium
 docker run -d -p 8080:8080 parasoft/parabank
-uv run pytest -v
+uv run pytest
 ```
 
 Set credentials via environment variables (or a `.env` file):

@@ -41,7 +41,7 @@ jobs:
           echo "PASSWORD=demo" >> .env
 
       - name: Run tests
-        run: uv run pytest -v --html=report.html --self-contained-html
+        run: uv run pytest
 
       - name: Upload test report
         if: always()
