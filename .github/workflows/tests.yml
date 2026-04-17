@@ -24,15 +24,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
         with:
           python-version: '3.10'
 
       - name: Install dependencies
         run: |
-          pip install -r requirements.txt
-          playwright install --with-deps chromium
+          uv sync
+          uv run playwright install --with-deps chromium
 
       - name: Create .env file
         run: |
@@ -41,7 +41,7 @@ jobs:
           echo "PASSWORD=demo" >> .env
 
       - name: Run tests
-        run: pytest -v --html=report.html --self-contained-html
+        run: uv run pytest -v --html=report.html --self-contained-html
 
       - name: Upload test report
         if: always()

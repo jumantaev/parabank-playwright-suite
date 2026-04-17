@@ -83,6 +83,7 @@ the difference between testing that an action *appeared to succeed* versus that 
 ## Tech stack
 
 - Python 3.10
+- uv (dependency management)
 - Playwright (via `pytest-playwright`)
 - pytest
 - GitHub Actions (CI on every push)
@@ -93,10 +94,10 @@ the difference between testing that an action *appeared to succeed* versus that 
 ## How to run locally
 
 ```bash
-pip install pytest-playwright
-playwright install
+uv sync
+uv run playwright install chromium
 docker run -d -p 8080:8080 parasoft/parabank
-pytest -v
+uv run pytest -v
 ```
 
 Set credentials via environment variables (or a `.env` file):
